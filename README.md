@@ -13,6 +13,10 @@ flowchart LR
     C --> D[Console output]
 ```
 
+## StreamStore 2.0: SRE reliability lab
+
+The project is being extended with Prometheus instrumentation, business rejection metrics, alert rules and a documented SLI/SLO model. See [SLI/SLO/SLA](docs/SLI-SLO-SLA.md) and the [SRE interview runbook](docs/INTERVIEW-RUNBOOK.md). The current consumer exposes metrics on port 8000; Prometheus is exposed on port 9090.
+
 ## Technology stack
 
 - Python 3.10+
@@ -20,6 +24,7 @@ flowchart LR
 - Kafka KRaft mode — no ZooKeeper
 - `confluent-kafka` Python client
 - Docker Compose
+- Prometheus
 
 ## Prerequisites
 
@@ -93,6 +98,8 @@ pip install -r requirements.txt
 ```
 
 ## 4. Start the consumer
+
+The consumer exposes Prometheus metrics at http://localhost:8000/metrics. Prometheus is available at http://localhost:9090.
 
 Open terminal 1:
 
