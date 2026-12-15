@@ -1,0 +1,28 @@
+groups:
+  - name: streamstore-reliability
+    rules:
+      - alert: StreamStoreNoSuccessfulProcessing
+        expr: sum(rate(streamstore_orders_processed_total[5m])) == 0 and sum(rate(streamstore_orders_received_total[5m])) > 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: Orders are arriving but none are being processed
+          description: Check consumer errors, validation outcomes and downstream processing.
+      - alert: StreamStoreBusinessRejectionRateHigh
+        expr: |
+          (sum(rate(streamstore_business_rejections_total[5m])) / clamp_min(sum(rate(streamstore_orders_received_total[5m])), 0.001)) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: Business rejection rate is above 5 percent
+          description: Break down rejections by venue and reason before initiating retries.
+      - alert: StreamStoreProcessingLatencyHigh
+        expr: histogram_quantile(0.99, sum by (le) (rate(streamstore_order_processing_seconds_bucket[5m]))) > 5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: Order processing p99 latency exceeds 5 seconds
+          description: Inspect consumer processing and downstream dependencies.
