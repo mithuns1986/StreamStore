@@ -28,8 +28,11 @@ def main():
     order = {
         "order_id": str(uuid.uuid4()),
         "user": "lara",
+        "client_id": "client-1001",
+        "venue": "Bellandur",
         "item": "frozen yogurt",
         "quantity": 10,
+        "simulate_rejection": False,
     }
 
     value = json.dumps(order).encode("utf-8")
