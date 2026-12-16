@@ -181,3 +181,26 @@ Only run the second command if you intentionally want to reset the local Kafka e
 ## License
 
 MIT.
+
+
+## 7. Open the Grafana SRE dashboard
+
+Grafana is provisioned automatically with the Prometheus datasource and the StreamStore SRE Overview dashboard.
+
+Start or update the stack:
+
+```powershell
+docker compose up -d
+docker compose ps
+```
+
+Open Grafana at http://localhost:3000 and sign in with the local demo credentials:
+
+- Username: `admin`
+- Password: `admin`
+
+Open **Dashboards → StreamStore → StreamStore - SRE Overview**.
+
+The dashboard includes order totals, received/processed throughput, business rejections by venue and reason, p50/p95/p99 processing latency, consumer scrape health, Kafka poll errors and processing success ratio.
+
+**Local learning environment only:** change the default Grafana password before exposing this service beyond your machine. Kafka consumer lag is not yet exported as a Prometheus metric, so it is intentionally not shown as a live dashboard panel in this milestone.
