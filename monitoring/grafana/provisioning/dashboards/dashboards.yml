@@ -1,0 +1,10 @@
+apiVersion: 1
+providers:
+  - name: StreamStore
+    orgId: 1
+    folder: StreamStore
+    type: file
+    disableDeletion: true
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards
